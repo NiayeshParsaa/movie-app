@@ -5,7 +5,6 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import MovieDetails from './pages/MovieDetails';
 import Favorites from './pages/Favorites';
 import ThemeContext from './context/ThemeContext';
-import PopularMovies from './pages/PopularMovies';
 
 const App = () => {
   const [searchTerm, setSearchTerm] = useState("");
@@ -39,7 +38,6 @@ const App = () => {
             <Route path="/" element={<Home searchTerm={searchTerm} />} />
             <Route path="/movie/:id" element={<MovieDetails />} />
             <Route path="/favorites" element={<Favorites />} />
-            <Route path="/popular" element={<PopularMovies />} />
           </Routes>
 
 

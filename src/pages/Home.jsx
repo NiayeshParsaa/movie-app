@@ -3,23 +3,27 @@ import { useContext, useEffect, useState } from "react";
 import { getPopularMovies } from "../services/tmdb";
 import MovieCard from "../components/MovieCard";
 import ThemeContext from "../context/ThemeContext";
-import { Link } from "react-router-dom";
 
 const Home = ({ searchTerm }) => {
     const { isDarkMode } = useContext(ThemeContext)
     const [movies, setMovies] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [error,setError]=useState(null);
 
     useEffect(() => {
         const loadMovies = async () => {
-            const data = await getPopularMovies();
-
-            setMovies(data.results);
-            setLoading(false);
-
+            try{
+                const data = await getPopularMovies();
+                setMovies(data.results);
+            }
+            catch(error){
+                setError("Unable to load movies. Please try again later.")
+            }
+            finally{
+                setLoading(false);
+            }
         };
         loadMovies();
-
     }, []);
 
     const filteredMovies =
@@ -40,6 +44,19 @@ const Home = ({ searchTerm }) => {
             </main>
         );
     }
+
+if (error) {
+    return (
+        <main className={`min-h-screen pt-10 ${
+        isDarkMode ? "bg-[#07111f] text-slate-400" : "bg-slate-100 text-slate-800"
+        }`}>
+            <p className="text-center text-red-500">
+                {error}
+            </p>
+            </main>
+    );
+}
+
 
     return (
 
@@ -105,13 +122,7 @@ const Home = ({ searchTerm }) => {
                             <h2 className={`text-xl font-bold sm:text-2xl ${isDarkMode ? "text-white" : "text-slate-900"}`}>Popular Movies</h2>
 
                         </div>
-                        <Link to="/popular"
-                            className={`flex items-center gap-2 rounded-xl px-3 py-2 text-sm transition sm:px-5 sm:py-3 sm:text-base
-                                ${isDarkMode ? "bg-slate-900 text-white hover:bg-slate-800" :
-                                    "bg-white text-slate-900 shadow-md hover:bg-slate-200"}`}>
-                            View All
-                            <FaArrowRight />
-                        </Link>
+
                     </div>
 
                     <div className="grid grid-cols-2

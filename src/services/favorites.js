@@ -7,8 +7,6 @@ export const addToFavorites = (movie) => {
         (favorite) => favorite.id === movie.id
     );
 
-    console.log(alreadyExists);
-
     if (alreadyExists) {
         return;
     }
@@ -19,9 +17,6 @@ export const addToFavorites = (movie) => {
         "favorites",
         JSON.stringify(favorites)
     );
-
-    // console.log(favorites.length);
-
 };
 
 export const isMovieFavorite = (movieId) => {
