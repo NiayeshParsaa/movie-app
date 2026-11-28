@@ -126,14 +126,15 @@ const MovieDetails = () => {
                 </div>
 
 
-                <div className="flex gap-12">
+                <div className="flex flex-col md:flex-row items-start gap-6 md:gap-12">
                     <img
                         src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
                         alt={movie.title}
-                        className="w-64 rounded-2xl object-cover" />
+                        className=" w-full max-w-xs mx-auto
+                        md:w-64 md:shrink-0 rounded-2xl object-cover" />
 
 
-                    <div>
+                    <div className="w-full min-w-0 flex-1">
 
                         <h1 className={`text-3xl font-bold ${isDarkMode ? "text-white" : "text-slate-900"}`}>
                             {movie.title}
@@ -166,7 +167,7 @@ const MovieDetails = () => {
                             </span>
                         </div>
 
-                        <div className="mt-4 flex gap-3">
+                        <div className="mt-4 flex flex-wrap gap-3">
                             {movie.genres.map((genre) => (
                                 <span
                                     key={genre.id}
@@ -209,7 +210,7 @@ const MovieDetails = () => {
 
                 </div>
 
-                <div className="mt-6 flex gap-4">
+                <div className="mt-6 flex flex-wrap gap-4">
                     <button
                         type="button"
                         onClick={handleAddToFavorites}
