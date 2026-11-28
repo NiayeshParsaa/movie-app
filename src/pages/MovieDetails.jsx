@@ -210,7 +210,7 @@ const MovieDetails = () => {
 
                 </div>
 
-                <div className="mt-6 flex flex-col sm:flex-wrap gap-4">
+                <div className="mt-6 flex flex-col sm:flex-row gap-4">
                     <button
                         type="button"
                         onClick={handleAddToFavorites}
