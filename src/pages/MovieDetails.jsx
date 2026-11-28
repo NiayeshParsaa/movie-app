@@ -210,11 +210,11 @@ const MovieDetails = () => {
 
                 </div>
 
-                <div className="mt-6 flex flex-wrap gap-4">
+                <div className="mt-6 flex flex-col sm:flex-wrap gap-4">
                     <button
                         type="button"
                         onClick={handleAddToFavorites}
-                        className="flex items-center gap-2 rounded-lg bg-red-700 px-6 py-3 font-semibold text-white
+                        className="w-full sm:w-52 justify-center flex items-center gap-2 rounded-lg bg-red-700 px-6 py-3 font-semibold text-white
                             transition hover:bg-red-600"
                     >
                         {isFavorite ? <FaHeart /> : <FaRegHeart />}
@@ -225,7 +225,7 @@ const MovieDetails = () => {
                     <button
                         type="button"
                         onClick={handleWatchTrailer}
-                        className={`flex items-center gap-2 rounded-lg border  px-6 py-3 font-semibold transition
+                        className={`w-full sm:w-52 justify-center flex items-center gap-2 rounded-lg border  px-6 py-3 font-semibold transition
                              ${isDarkMode ? "border-slate-700 text-white hover:bg-slate-800"
                             : "border-slate-400 text-slate-900 hover:bg-slate-300"} `}>
                         {/* <FaPlay/> */}

@@ -32,10 +32,10 @@ const Favorites = () => {
         <main className={`min-h-screen pt-5 pb-12 ${isDarkMode ? "bg-[#07111f] text-white" : "bg-slate-100 text-slate-900"} `}>
             <section className="mx-auto w-[90%] max-w-7xl">
 
-                <div className="relative mb-10 flex items-center justify-center">
+                <div className="mb-10 grid grid-cols-3 items-center">
 
 
-                    <div className="absolute left-0">
+                    <div className="shrink-0">
                         <BackButton />
                     </div>
 
@@ -50,12 +50,12 @@ const Favorites = () => {
                     </button> */}
 
 
-                    <h1 className={`text-3xl font-bold ${isDarkMode ? "text-white" : "text-slate-900"}`}>Favorites</h1>
+                    <h1 className={`text-xl sm:text-3xl font-bold text-center ${isDarkMode ? "text-white" : "text-slate-900"}`}>Favorites</h1>
 
                     <button
                         type="button"
                         onClick={() => setIsDarkMode(!isDarkMode)}
-                        className="absolute right-0 text-3xl">
+                        className="shrink-0 justify-self-end text-2xl sm:text-3xl">
 
                         {isDarkMode ? <IoSunny /> : <IoMoon />}
 

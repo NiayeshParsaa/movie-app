@@ -8,14 +8,14 @@ const BackButton = () => {
     const { isDarkMode } = useContext(ThemeContext);
     return (
         <button
-            type="button"
+            type="button" aria-label="Go Back"
             onClick={() => navigate(-1)}
             className={`flex items-center gap-2 text-lg font-semibold ${isDarkMode ? "text-white" : "text-slate-900"}`}
         >
             <IoChevronBack
                 className="text-3xl"
             />
-            Back
+            <span className="hidden sm:inline">Back</span>
 
         </button>
     )
