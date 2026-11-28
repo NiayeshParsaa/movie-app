@@ -39,17 +39,6 @@ const Favorites = () => {
                         <BackButton />
                     </div>
 
-                    {/* <button
-                        type="button"
-                        onClick={() => navigate(-1)}
-                        className="absolute left-0  flex items-center gap-2 text-lg font-semibold text-white "
-                    >
-                        <IoChevronBack className="text-3xl" />
-                        Back
-
-                    </button> */}
-
-
                     <h1 className={`text-xl sm:text-3xl font-bold text-center ${isDarkMode ? "text-white" : "text-slate-900"}`}>Favorites</h1>
 
                     <button

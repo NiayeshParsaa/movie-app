@@ -219,7 +219,6 @@ const MovieDetails = () => {
                     >
                         {isFavorite ? <FaHeart /> : <FaRegHeart />}
                         Add To Favorites
-                        {/* {isFavorite ? "Remove From Favorites" : "Add To Favorites"} */}
                     </button>
 
                     <button
